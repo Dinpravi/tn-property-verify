@@ -1,25 +1,64 @@
 {
   "expo": {
-    "name": "real-estate-app",
-    "slug": "real-estate-app",
+    "name": "TN Property Verify",
+    "slug": "tn-property-verify",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
+    "scheme": "tnpropertyverify",
     "userInterfaceStyle": "light",
+    "newArchEnabled": false,
+    "splash": {
+      "resizeMode": "contain",
+      "backgroundColor": "#10b981"
+    },
     "ios": {
-      "supportsTablet": true
+      "supportsTablet": false,
+      "bundleIdentifier": "com.tnpropertyverify.app",
+      "config": {
+        "googleMapsApiKey": "AIzaSyDsSGwBhxoU3BU3xRJ_11zjDXVJsGsZuR4"
+      },
+      "infoPlist": {
+        "NSLocationWhenInUseUsageDescription": "Used to show nearby amenities and verify property location.",
+        "NSCameraUsageDescription": "Used to upload property photos and documents.",
+        "NSPhotoLibraryUsageDescription": "Used to select property photos for listing."
+      }
     },
     "android": {
-      "adaptiveIcon": {
-        "backgroundColor": "#E6F4FE",
-        "foregroundImage": "./assets/android-icon-foreground.png",
-        "backgroundImage": "./assets/android-icon-background.png",
-        "monochromeImage": "./assets/android-icon-monochrome.png"
+      "package": "com.tnpropertyverify.app",
+      "config": {
+        "googleMaps": {
+          "apiKey": "AIzaSyDsSGwBhxoU3BU3xRJ_11zjDXVJsGsZuR4"
+        }
       },
-      "predictiveBackGestureEnabled": false
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/android-icon-foreground.png",
+        "backgroundColor": "#10b981"
+      },
+      "permissions": [
+        "ACCESS_FINE_LOCATION",
+        "ACCESS_COARSE_LOCATION",
+        "CAMERA",
+        "READ_EXTERNAL_STORAGE",
+        "WRITE_EXTERNAL_STORAGE",
+        "RECEIVE_BOOT_COMPLETED",
+        "VIBRATE"
+      ]
     },
     "web": {
-      "favicon": "./assets/favicon.png"
+      "favicon": "./assets/favicon.png",
+      "bundler": "metro"
+    },
+    "plugins": [
+      "expo-router",
+      "expo-splash-screen",
+      "expo-font",
+      "expo-location",
+      "expo-notifications",
+      "expo-image-picker"
+    ],
+    "experiments": {
+      "typedRoutes": true
     }
   }
 }
